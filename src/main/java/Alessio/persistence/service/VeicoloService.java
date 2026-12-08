@@ -7,6 +7,7 @@ import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
 import jakarta.transaction.Transactional;
 import jakarta.ws.rs.BadRequestException;
+import jakarta.ws.rs.NotFoundException;
 
 import java.time.LocalDate;
 import java.util.List;
@@ -50,6 +51,57 @@ public class VeicoloService {
 
         veicoloRepository.persist(veicolo);
         return veicolo;
+    }
+
+    @Transactional
+    public Veicolo cambiaStato(Long id, StatoLavorazione nuovoStato) {
+        Veicolo veicolo = veicoloRepository.findById(id);
+        if (veicolo == null) {
+            throw new NotFoundException("Veicolo non trovato");
+        }
+
+        StatoLavorazione statoAttuale = veicolo.getStato();
+        if (!transizioneValida(statoAttuale, nuovoStato)) {
+            throw new BadRequestException("Passaggio di stato non consentito da " + statoAttuale + " a " + nuovoStato);
+        }
+
+        veicolo.setStato(nuovoStato);
+        LocalDate oggi = LocalDate.now();
+
+        if (nuovoStato == StatoLavorazione.IN_LAVORAZIONE) {
+            veicolo.setDataInizioLavorazione(oggi);
+        } else if (nuovoStato == StatoLavorazione.PRONTO) {
+            if (veicolo.getDataInizioLavorazione() == null) {
+                veicolo.setDataInizioLavorazione(oggi);
+            }
+            veicolo.setDataFineLavorazione(oggi);
+        } else if (nuovoStato == StatoLavorazione.RITIRATO) {
+            if (veicolo.getDataFineLavorazione() == null) {
+                veicolo.setDataFineLavorazione(oggi);
+            }
+            veicolo.setDataRitiro(oggi);
+        }
+
+        return veicolo;
+    }
+
+    private boolean transizioneValida(StatoLavorazione attuale, StatoLavorazione prossimo) {
+        if (attuale == null || prossimo == null || attuale == prossimo) {
+            return false;
+        }
+        if (attuale == StatoLavorazione.ARRIVATO && prossimo == StatoLavorazione.ACCETTATO) {
+            return true;
+        }
+        if (attuale == StatoLavorazione.ACCETTATO && prossimo == StatoLavorazione.IN_LAVORAZIONE) {
+            return true;
+        }
+        if (attuale == StatoLavorazione.IN_LAVORAZIONE && prossimo == StatoLavorazione.PRONTO) {
+            return true;
+        }
+        if (attuale == StatoLavorazione.PRONTO && prossimo == StatoLavorazione.RITIRATO) {
+            return true;
+        }
+        return false;
     }
 
 }
