@@ -14,7 +14,7 @@ public class VeicoloRepository implements PanacheRepository<Veicolo> {
         return list("stato != ?1", StatoLavorazione.RITIRATO);
     }
 
-    public List<Veicolo> trovaStoricoTarga(String targa) {
+    public List<Veicolo> trovaStoricoVeicolo(String targa) {
         return list("UPPER(targa) = ?1 ORDER BY dataIngresso DESC", targa.trim().toUpperCase());
     }
 
