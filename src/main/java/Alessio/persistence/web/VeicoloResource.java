@@ -1,5 +1,6 @@
 package Alessio.persistence.web;
 
+import Alessio.persistence.entity.StatoLavorazione;
 import Alessio.persistence.entity.Veicolo;
 import Alessio.persistence.service.VeicoloService;
 import jakarta.inject.Inject;
@@ -50,5 +51,14 @@ public class VeicoloResource {
     public Response registraIngresso(@Valid Veicolo veicolo) {
         Veicolo salvato = veicoloService.riceviVeicolo(veicolo);
         return Response.status(Response.Status.CREATED).entity(salvato).build();
+    }
+
+    @PATCH
+    @Path("/{id}/stato")
+    public Veicolo aggiornaStato(@PathParam("id") Long id, @QueryParam("nuovoStato") StatoLavorazione nuovoStato) {
+        if (nuovoStato == null) {
+            throw new BadRequestException("Parametro 'nuovoStato' obbligatorio");
+        }
+        return veicoloService.cambiaStato(id, nuovoStato);
     }
 }
