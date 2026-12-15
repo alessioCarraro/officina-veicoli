@@ -8,7 +8,13 @@ import jakarta.inject.Inject;
 import jakarta.transaction.Transactional;
 import jakarta.ws.rs.BadRequestException;
 import jakarta.ws.rs.NotFoundException;
+import org.apache.poi.ss.usermodel.Row;
+import org.apache.poi.ss.usermodel.Sheet;
+import org.apache.poi.ss.usermodel.Workbook;
+import org.apache.poi.xssf.usermodel.XSSFWorkbook;
 
+import java.io.ByteArrayOutputStream;
+import java.io.IOException;
 import java.time.LocalDate;
 import java.util.List;
 
@@ -102,6 +108,39 @@ public class VeicoloService {
             return true;
         }
         return false;
+    }
+
+    public byte[] esportaExcel(List<Veicolo> veicoli) throws IOException {
+        try (Workbook wb = new XSSFWorkbook();
+             ByteArrayOutputStream out = new ByteArrayOutputStream()) {
+
+            Sheet sheet = wb.createSheet("Veicoli");
+
+            Row header = sheet.createRow(0);
+            String[] titoli = {"ID", "Targa", "Modello", "Nome", "Cognome", "Telefono", "Stato", "Ingresso", "Inizio", "Fine", "Ritiro"};
+            for (int i = 0; i < titoli.length; i++) {
+                header.createCell(i).setCellValue(titoli[i]);
+            }
+
+            int r = 1;
+            for (Veicolo v : veicoli) {
+                Row row = sheet.createRow(r++);
+                row.createCell(0).setCellValue(v.getId());
+                row.createCell(1).setCellValue(v.getTarga());
+                row.createCell(2).setCellValue(v.getModello());
+                row.createCell(3).setCellValue(v.getNomeProprietario());
+                row.createCell(4).setCellValue(v.getCognomeProprietario());
+                row.createCell(5).setCellValue(v.getTelefonoProprietario());
+                row.createCell(6).setCellValue(String.valueOf(v.getStato()));
+                row.createCell(7).setCellValue(String.valueOf(v.getDataIngresso()));
+                row.createCell(8).setCellValue(String.valueOf(v.getDataInizioLavorazione()));
+                row.createCell(9).setCellValue(String.valueOf(v.getDataFineLavorazione()));
+                row.createCell(10).setCellValue(String.valueOf(v.getDataRitiro()));
+            }
+
+            wb.write(out);
+            return out.toByteArray();
+        }
     }
 
 }
