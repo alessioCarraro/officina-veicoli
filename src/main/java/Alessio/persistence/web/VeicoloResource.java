@@ -3,14 +3,10 @@ package Alessio.persistence.web;
 import Alessio.persistence.entity.Veicolo;
 import Alessio.persistence.service.VeicoloService;
 import jakarta.inject.Inject;
-import jakarta.ws.rs.BadRequestException;
-import jakarta.ws.rs.Consumes;
-import jakarta.ws.rs.GET;
-import jakarta.ws.rs.Path;
-import jakarta.ws.rs.PathParam;
-import jakarta.ws.rs.Produces;
-import jakarta.ws.rs.QueryParam;
+import jakarta.validation.Valid;
+import jakarta.ws.rs.*;
 import jakarta.ws.rs.core.MediaType;
+import jakarta.ws.rs.core.Response;
 
 import java.time.LocalDate;
 import java.time.format.DateTimeParseException;
@@ -48,5 +44,11 @@ public class VeicoloResource {
         } catch (DateTimeParseException e) {
             throw new BadRequestException("Formato data non valido, usa YYYY-MM-DD");
         }
+    }
+
+    @POST
+    public Response registraIngresso(@Valid Veicolo veicolo) {
+        Veicolo salvato = veicoloService.riceviVeicolo(veicolo);
+        return Response.status(Response.Status.CREATED).entity(salvato).build();
     }
 }
