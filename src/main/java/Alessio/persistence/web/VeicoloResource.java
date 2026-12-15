@@ -61,4 +61,26 @@ public class VeicoloResource {
         }
         return veicoloService.cambiaStato(id, nuovoStato);
     }
+
+    @GET
+    @Path("/export")
+    @Produces(MediaType.APPLICATION_OCTET_STREAM)
+    public Response exportExcel(@QueryParam("data") String data) throws java.io.IOException {
+        List<Veicolo> lista;
+
+        if (data != null && !data.isBlank()) {
+            try {
+                lista = veicoloService.presentiNelGiorno(LocalDate.parse(data));
+            } catch (DateTimeParseException e) {
+                throw new BadRequestException("Formato data non valido, usa YYYY-MM-DD");
+            }
+        } else {
+            lista = veicoloService.listaPresenti();
+        }
+
+        byte[] excel = veicoloService.esportaExcel(lista);
+        return Response.ok(excel)
+                .header("Content-Disposition", "attachment; filename=\"veicoli.xlsx\"")
+                .build();
+    }
 }
