@@ -67,20 +67,23 @@ public class VeicoloResource {
     @Produces(MediaType.APPLICATION_OCTET_STREAM)
     public Response exportExcel(@QueryParam("data") String data) throws java.io.IOException {
         List<Veicolo> lista;
+        String nomeFile;
 
         if (data != null && !data.isBlank()) {
             try {
                 lista = veicoloService.presentiNelGiorno(LocalDate.parse(data));
+                nomeFile = "veicoli_" + data + ".xlsx";
             } catch (DateTimeParseException e) {
                 throw new BadRequestException("Formato data non valido, usa YYYY-MM-DD");
             }
         } else {
             lista = veicoloService.listaPresenti();
+            nomeFile = "veicoli_officina.xlsx";
         }
 
         byte[] excel = veicoloService.esportaExcel(lista);
         return Response.ok(excel)
-                .header("Content-Disposition", "attachment; filename=\"veicoli.xlsx\"")
+                .header("Content-Disposition", "attachment; filename=\"" + nomeFile + "\"")
                 .build();
     }
 }
