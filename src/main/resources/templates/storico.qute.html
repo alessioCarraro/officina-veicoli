@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Officina — Storico Veicolo</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+<header class="navbar">
+    <div class="navbar-inner">
+        <a href="/" class="brand">Officina <span>Gestionale</span></a>
+        <nav class="nav-links">
+            <a href="/">Veicoli Presenti</a>
+            <a href="/nuovo">Nuovo Ingresso</a>
+            <a href="/storico" class="active">Storico Targa</a>
+        </nav>
+    </div>
+</header>
+
+<main class="container">
+    <div class="page-header">
+        <div>
+            <h1>Storico per Targa</h1>
+            <p>Cerca tutti gli ingressi passati e attuali di un veicolo.</p>
+        </div>
+    </div>
+
+    <div class="toolbar">
+        <form method="get" action="/storico" class="filter-group">
+            <label for="targa">Targa veicolo:</label>
+            <input type="text" id="targa" name="targa" value="{targaCercata ?: ''}" placeholder="es. AB123CD" required style="text-transform: uppercase;">
+            <button type="submit" class="btn btn-primary">Cerca Storico</button>
+        </form>
+    </div>
+
+    {#if targaCercata}
+        <div class="table-card">
+            <table>
+                <thead>
+                <tr>
+                    <th>Targa</th>
+                    <th>Modello</th>
+                    <th>Proprietario</th>
+                    <th>Ingresso</th>
+                    <th>Inizio Lav.</th>
+                    <th>Fine Lav.</th>
+                    <th>Ritiro</th>
+                    <th>Stato</th>
+                </tr>
+                </thead>
+                <tbody>
+                {#for v in storico}
+                    <tr>
+                        <td><span class="targa">{v.targa}</span></td>
+                        <td><strong>{v.modello}</strong></td>
+                        <td>{v.nomeProprietario} {v.cognomeProprietario}</td>
+                        <td>{v.dataIngresso}</td>
+                        <td>{v.dataInizioLavorazione ?: '-'}</td>
+                        <td>{v.dataFineLavorazione ?: '-'}</td>
+                        <td>{v.dataRitiro ?: '-'}</td>
+                        <td><span class="badge badge-{v.stato}">{v.stato}</span></td>
+                    </tr>
+                {#else}
+                    <tr>
+                        <td colspan="8" class="empty-state">Nessun ingresso registrato per la targa <strong>{targaCercata}</strong>.</td>
+                    </tr>
+                {/for}
+                </tbody>
+            </table>
+        </div>
+    {/if}
+</main>
+
+</body>
+</html>
