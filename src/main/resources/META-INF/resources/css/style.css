@@ -1,0 +1,107 @@
+body {
+    font-family: Arial, sans-serif;
+    max-width: 1100px;
+    margin: 30px auto;
+    padding: 0 20px;
+    background-color: #f4f6f9;
+    color: #222;
+}
+
+nav {
+    background-color: #1e293b;
+    padding: 12px 20px;
+    border-radius: 6px;
+    margin-bottom: 24px;
+}
+
+nav a {
+    color: #fff;
+    text-decoration: none;
+    margin-right: 20px;
+    font-weight: bold;
+}
+
+nav a:hover {
+    text-decoration: underline;
+}
+
+h1 {
+    margin-bottom: 16px;
+}
+
+.barra-azioni {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #fff;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+th, td {
+    padding: 10px 12px;
+    border: 1px solid #ddd;
+    text-align: left;
+    font-size: 14px;
+}
+
+th {
+    background-color: #e2e8f0;
+}
+
+form.card {
+    background: #fff;
+    padding: 20px;
+    border-radius: 6px;
+    max-width: 500px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+label {
+    display: block;
+    margin-top: 12px;
+    font-weight: bold;
+}
+
+input, select {
+    padding: 7px 10px;
+    margin-top: 4px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+
+form.card input {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+button, .btn {
+    display: inline-block;
+    background-color: #2563eb;
+    color: #fff;
+    border: none;
+    padding: 8px 14px;
+    border-radius: 4px;
+    cursor: pointer;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+button:hover, .btn:hover {
+    background-color: #1d4ed8;
+}
+
+.btn-excel {
+    background-color: #16a34a;
+}
+
+.btn-excel:hover {
+    background-color: #15803d;
+}

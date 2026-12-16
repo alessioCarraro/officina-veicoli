@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <title>Officina - Veicoli Presenti</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+<nav>
+    <a href="/">Veicoli Presenti</a>
+    <a href="/nuovo">Nuovo Ingresso</a>
+    <a href="/storico">Storico Targa</a>
+</nav>
+
+<h1>Veicoli in Officina</h1>
+
+<div class="barra-azioni">
+    <form method="get" action="/">
+        <label for="data" style="display:inline;">Filtra per giorno:</label>
+        <input type="date" id="data" name="data" value="{dataSelezionata ?: ''}">
+        <button type="submit">Filtra</button>
+        <a href="/" class="btn">Tutti i presenti</a>
+    </form>
+
+    {#if dataSelezionata}
+        <a href="/veicoli/export?data={dataSelezionata}" class="btn btn-excel">Scarica Excel ({dataSelezionata})</a>
+    {#else}
+        <a href="/veicoli/export" class="btn btn-excel">Scarica Excel Presenti</a>
+    {/if}
+</div>
+
+<table>
+    <thead>
+    <tr>
+        <th>Targa</th>
+        <th>Modello</th>
+        <th>Proprietario</th>
+        <th>Telefono</th>
+        <th>Ingresso</th>
+        <th>Inizio Lav.</th>
+        <th>Fine Lav.</th>
+        <th>Stato Attuale</th>
+        <th>Cambia Stato</th>
+    </tr>
+    </thead>
+    <tbody>
+    {#for v in veicoli}
+        <tr>
+            <td><strong>{v.targa}</strong></td>
+            <td>{v.modello}</td>
+            <td>{v.nomeProprietario} {v.cognomeProprietario}</td>
+            <td>{v.telefonoProprietario}</td>
+            <td>{v.dataIngresso}</td>
+            <td>{v.dataInizioLavorazione ?: '-'}</td>
+            <td>{v.dataFineLavorazione ?: '-'}</td>
+            <td><strong>{v.stato}</strong></td>
+            <td>
+                <form method="post" action="/veicolo/{v.id}/stato">
+                    <select name="nuovoStato">
+                        {#for s in stati}
+                            <option value="{s}" {#if s == v.stato}selected{/if}>{s}</option>
+                        {/for}
+                    </select>
+                    <button type="submit">Salva</button>
+                </form>
+            </td>
+        </tr>
+    {#else}
+        <tr>
+            <td colspan="9">Nessun veicolo trovato.</td>
+        </tr>
+    {/for}
+    </tbody>
+</table>
+
+</body>
+</html>
