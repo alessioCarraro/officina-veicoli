@@ -322,3 +322,8 @@ tbody tr:hover {
     padding: 48px 16px;
     color: var(--muted);
 }
+
+.obbligatorio {
+    color: #dc2626;
+    margin-left: 2px;
+}
